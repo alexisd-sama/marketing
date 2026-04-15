@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTM Generator — Marketing Campaign URL Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <h1>UTM Generator</h1>
+        </div>
+        <nav class="header-nav">
+          <button class="nav-btn active" data-tab="generator">Generator</button>
+          <button class="nav-btn" data-tab="bulk">Bulk</button>
+          <button class="nav-btn" data-tab="templates">Templates</button>
+          <button class="nav-btn" data-tab="history">History</button>
+          <button class="nav-btn" data-tab="settings">Settings</button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobileNav">
+        <button class="nav-btn active" data-tab="generator">Generator</button>
+        <button class="nav-btn" data-tab="bulk">Bulk</button>
+        <button class="nav-btn" data-tab="templates">Templates</button>
+        <button class="nav-btn" data-tab="history">History</button>
+        <button class="nav-btn" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- Generator Tab -->
+    <main class="tab-content active" id="tab-generator">
+      <div class="generator-layout">
+        <!-- Form Panel -->
+        <section class="form-panel">
+          <h2 class="panel-title">Build Your UTM URL</h2>
+
+          <!-- Preset Selector -->
+          <div class="preset-bar">
+            <label>Quick Preset:</label>
+            <select id="presetSelect">
+              <option value="">— None —</option>
+            </select>
+            <button class="btn btn-sm btn-secondary" id="savePresetBtn" title="Save current values as preset">Save as Preset</button>
+            <button class="btn btn-sm btn-ghost" id="managePresetsBtn" title="Manage saved presets">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+              Manage
+            </button>
+          </div>
+
+          <form id="utmForm" novalidate>
+            <!-- Base URL -->
+            <div class="form-group">
+              <label for="baseUrl">
+                Base URL <span class="required">*</span>
+                <span class="tooltip" data-tip="The destination page URL without any query parameters.">?</span>
+              </label>
+              <input type="url" id="baseUrl" placeholder="https://example.com/landing-page" required>
+              <span class="error-msg" id="baseUrlError"></span>
+            </div>
+
+            <!-- utm_source -->
+            <div class="form-group">
+              <label for="utmSource">
+                Source <span class="required">*</span>
+                <span class="tooltip" data-tip="Identifies the traffic source (e.g., google, meta, linkedin). Maps to utm_source.">?</span>
+              </label>
+              <select id="utmSource" required>
+                <option value="">— Select Source —</option>
+                <option value="google">google</option>
+                <option value="bing">bing</option>
+                <option value="meta">meta</option>
+                <option value="instagram">instagram</option>
+                <option value="linkedin">linkedin</option>
+                <option value="tiktok">tiktok</option>
+                <option value="youtube">youtube</option>
+                <option value="x">x</option>
+                <option value="hubspot">hubspot</option>
+                <option value="other">other</option>
+              </select>
+              <div class="other-input" id="utmSourceOtherWrap" style="display:none;">
+                <input type="text" id="utmSourceOther" placeholder="Enter custom source...">
+              </div>
+              <span class="error-msg" id="utmSourceError"></span>
+            </div>
+
+            <!-- utm_medium -->
+            <div class="form-group">
+              <label for="utmMedium">
+                Medium <span class="required">*</span>
+                <span class="tooltip" data-tip="The marketing channel (e.g., cpc, email, paid_social). Maps to utm_medium.">?</span>
+              </label>
+              <select id="utmMedium" required>
+                <option value="">— Select Medium —</option>
+                <option value="cpc">cpc</option>
+                <option value="paid_social">paid_social</option>
+                <option value="display">display</option>
+                <option value="organic_social">organic_social</option>
+                <option value="organic">organic</option>
+                <option value="referral">referral</option>
+                <option value="email">email</option>
+                <option value="sms">sms</option>
+                <option value="affiliate">affiliate</option>
+                <option value="partner">partner</option>
+                <option value="influencer">influencer</option>
+                <option value="other">other</option>
+              </select>
+              <div class="other-input" id="utmMediumOtherWrap" style="display:none;">
+                <input type="text" id="utmMediumOther" placeholder="Enter custom medium...">
+              </div>
+              <span class="error-msg" id="utmMediumError"></span>
+            </div>
+
+            <!-- utm_campaign -->
+            <div class="form-group">
+              <label for="utmCampaign">
+                Campaign <span class="required">*</span>
+                <span class="tooltip" data-tip="Your campaign identifier (e.g., spring-sale-2026). Maps to utm_campaign.">?</span>
+              </label>
+              <input type="text" id="utmCampaign" placeholder="e.g., spring-sale-2026" required>
+              <div class="campaign-helpers">
+                <button type="button" class="btn btn-xs btn-ghost" id="appendDateBtn" title="Append current year-month">+ Date</button>
+              </div>
+              <span class="error-msg" id="utmCampaignError"></span>
+            </div>
+
+            <!-- utm_content -->
+            <div class="form-group">
+              <label for="utmContent">
+                Content
+                <span class="tooltip" data-tip="Used to differentiate links that point to the same URL (e.g., header-cta vs footer-cta). Maps to utm_content.">?</span>
+              </label>
+              <input type="text" id="utmContent" placeholder="e.g., header-cta, banner-v2">
+            </div>
+
+            <!-- utm_term -->
+            <div class="form-group">
+              <label for="utmTerm">
+                Term
+                <span class="tooltip" data-tip="Used for paid search keywords. Maps to utm_term.">?</span>
+              </label>
+              <input type="text" id="utmTerm" placeholder="e.g., running+shoes">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="generateBtn">Generate UTM URL</button>
+              <button type="reset" class="btn btn-secondary btn-lg" id="resetBtn">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Output Panel -->
+        <section class="output-panel">
+          <!-- Live Preview -->
+          <div class="preview-card">
+            <div class="preview-card-header">
+              <h3>Live URL Preview</h3>
+              <button class="btn btn-xs btn-ghost" id="previewCopyBtn" title="Copy URL to clipboard" style="display:none;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+            <div class="url-preview" id="livePreview">
+              <span class="placeholder-text">Fill in the form to see your UTM URL here...</span>
+            </div>
+          </div>
+
+          <!-- Parameter Breakdown -->
+          <div class="breakdown-card" id="breakdownCard" style="display:none;">
+            <h3>Parameter Breakdown</h3>
+            <table class="breakdown-table">
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Generated Output -->
+          <div class="output-card" id="outputCard" style="display:none;">
+            <h3>Generated URL</h3>
+            <div class="output-url" id="outputUrl"></div>
+            <div class="output-actions">
+              <button class="btn btn-primary" id="copyBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy URL
+              </button>
+              <button class="btn btn-secondary" id="qrBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h0"/></svg>
+                QR Code
+              </button>
+              <button class="btn btn-secondary" id="shortenBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                Shorten
+              </button>
+            </div>
+          </div>
+
+          <!-- QR Code Display -->
+          <div class="qr-card" id="qrCard" style="display:none;">
+            <h3>QR Code</h3>
+            <canvas id="qrCanvas"></canvas>
+            <button class="btn btn-secondary btn-sm" id="downloadQrBtn">Download QR</button>
+          </div>
+
+          <!-- Duplicate Warning -->
+          <div class="warning-card" id="duplicateWarning" style="display:none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span id="duplicateMsg"></span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bulk Tab -->
+    <main class="tab-content" id="tab-bulk">
+      <section class="panel">
+        <h2 class="panel-title">Bulk UTM Generation</h2>
+        <p class="panel-desc">Upload a CSV or paste data to generate multiple UTM URLs at once.</p>
+
+        <div class="bulk-options">
+          <div class="bulk-upload">
+            <h3>Upload CSV</h3>
+            <p class="help-text">CSV must have columns: <code>base_url, utm_source, utm_medium, utm_campaign</code>. Optional: <code>utm_content, utm_term</code></p>
+            <div class="file-drop" id="csvDropZone">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Drop CSV file here or <label for="csvFileInput" class="link">browse</label></span>
+              <input type="file" id="csvFileInput" accept=".csv,.tsv" hidden>
+            </div>
+          </div>
+
+          <div class="bulk-divider"><span>OR</span></div>
+
+          <div class="bulk-paste">
+            <h3>Paste CSV Data</h3>
+            <textarea id="bulkCsvInput" rows="8" placeholder="base_url,utm_source,utm_medium,utm_campaign,utm_content,utm_term
+https://example.com,google,cpc,spring-sale,,
+https://example.com,facebook,paid-social,spring-sale,banner-v1,"></textarea>
+          </div>
+        </div>
+
+        <div class="bulk-actions">
+          <button class="btn btn-primary btn-lg" id="bulkGenerateBtn">Generate All URLs</button>
+          <button class="btn btn-secondary" id="downloadTemplateBtn">Download CSV Template</button>
+        </div>
+
+        <div class="bulk-results" id="bulkResults" style="display:none;">
+          <h3>Generated URLs <span id="bulkCount"></span></h3>
+          <div class="bulk-table-wrap">
+            <table class="data-table" id="bulkTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Campaign</th>
+                  <th>Generated URL</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bulkTableBody"></tbody>
+            </table>
+          </div>
+          <div class="bulk-export">
+            <button class="btn btn-primary" id="exportBulkBtn">Export as CSV</button>
+            <button class="btn btn-secondary" id="copyAllBulkBtn">Copy All URLs</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Templates Tab -->
+    <main class="tab-content" id="tab-templates">
+      <section class="panel">
+        <h2 class="panel-title">Campaign Templates</h2>
+        <p class="panel-desc">Save and reuse templates for recurring campaigns across channels.</p>
+
+        <div class="templates-grid" id="templatesGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="empty-state" id="templatesEmpty">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          <p>No templates yet. Generate a URL and save it as a template, or create one below.</p>
+        </div>
+
+        <div class="template-create">
+          <h3>Create New Template</h3>
+          <form id="templateForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tplName">Template Name <span class="required">*</span></label>
+                <input type="text" id="tplName" placeholder="e.g., Monthly Newsletter" required>
+              </div>
+              <div class="form-group">
+                <label for="tplChannel">Channel</label>
+                <select id="tplChannel">
+                  <option value="">— Select —</option>
+                  <option value="email">Email</option>
+                  <option value="paid-social">Paid Social</option>
+                  <option value="organic-social">Organic Social</option>
+                  <option value="paid-search">Paid Search</option>
+                  <option value="affiliate">Affiliate</option>
+                  <option value="display">Display</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="sms">SMS</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tplSource">Source</label>
+                <input type="text" id="tplSource" placeholder="e.g., newsletter">
+              </div>
+              <div class="form-group">
+                <label for="tplMedium">Medium</label>
+                <input type="text" id="tplMedium" placeholder="e.g., email">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tplCampaign">Campaign Pattern</label>
+                <input type="text" id="tplCampaign" placeholder="e.g., monthly-newsletter-{date}">
+              </div>
+              <div class="form-group">
+                <label for="tplContent">Content</label>
+                <input type="text" id="tplContent" placeholder="e.g., hero-cta">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Template</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- History Tab -->
+    <main class="tab-content" id="tab-history">
+      <section class="panel">
+        <h2 class="panel-title">URL History</h2>
+
+        <div class="history-controls">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="historySearch" placeholder="Search by campaign, source, or URL...">
+          </div>
+          <div class="history-filters">
+            <input type="date" id="historyDateFrom" title="From date">
+            <input type="date" id="historyDateTo" title="To date">
+            <select id="historyMediumFilter">
+              <option value="">All Mediums</option>
+            </select>
+          </div>
+          <div class="history-actions">
+            <button class="btn btn-primary" id="exportHistoryBtn">Export CSV</button>
+            <button class="btn btn-danger" id="clearHistoryBtn">Clear All</button>
+          </div>
+        </div>
+
+        <div class="history-table-wrap">
+          <table class="data-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Campaign</th>
+                <th>Source</th>
+                <th>Medium</th>
+                <th>URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="historyEmpty">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <p>No URLs generated yet. Start building UTM URLs to see them here.</p>
+        </div>
+
+        <div class="pagination" id="historyPagination"></div>
+      </section>
+    </main>
+
+    <!-- Settings Tab -->
+    <main class="tab-content" id="tab-settings">
+      <section class="panel">
+        <h2 class="panel-title">Settings</h2>
+
+        <div class="settings-grid">
+          <!-- Formatting -->
+          <div class="settings-section">
+            <h3>Formatting Rules</h3>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="settingLowercase" checked>
+                Enforce lowercase parameters
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>Space replacement:</label>
+              <select id="settingSpaceChar">
+                <option value="-">Hyphen (-)</option>
+                <option value="_">Underscore (_)</option>
+                <option value="+">Plus (+)</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="settingAutoDate">
+                Auto-append date to campaign name
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>Date format:</label>
+              <select id="settingDateFormat">
+                <option value="YYYY-MM">YYYY-MM (e.g., 2026-03)</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD (e.g., 2026-03-17)</option>
+                <option value="YYYYMM">YYYYMM (e.g., 202603)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Allowed Values -->
+          <div class="settings-section">
+            <h3>Allowed Sources</h3>
+            <p class="help-text">One per line. These appear as suggestions in the source field.</p>
+            <textarea id="settingSources" rows="6" placeholder="google
+facebook
+linkedin
+newsletter
+tiktok
+twitter"></textarea>
+          </div>
+
+          <div class="settings-section">
+            <h3>Allowed Mediums</h3>
+            <p class="help-text">One per line. These appear as suggestions in the medium field.</p>
+            <textarea id="settingMediums" rows="6" placeholder="cpc
+email
+paid-social
+organic-social
+affiliate
+display
+referral"></textarea>
+          </div>
+
+          <!-- Taxonomy -->
+          <div class="settings-section">
+            <h3>Campaign Naming Convention</h3>
+            <p class="help-text">Define a naming pattern. Use placeholders: <code>{product}</code>, <code>{region}</code>, <code>{audience}</code>, <code>{date}</code></p>
+            <input type="text" id="settingTaxonomy" placeholder="e.g., {product}_{region}_{audience}_{date}">
+          </div>
+
+          <!-- URL Shortener -->
+          <div class="settings-section">
+            <h3>URL Shortener</h3>
+            <div class="setting-item">
+              <label>Provider:</label>
+              <select id="settingShortener">
+                <option value="none">None</option>
+                <option value="bitly">Bitly</option>
+                <option value="rebrandly">Rebrandly</option>
+                <option value="custom">Custom API</option>
+              </select>
+            </div>
+            <div class="setting-item" id="shortenerApiKeyGroup" style="display:none;">
+              <label>API Key:</label>
+              <input type="password" id="settingShortenerKey" placeholder="Enter API key">
+            </div>
+            <div class="setting-item" id="shortenerCustomGroup" style="display:none;">
+              <label>Custom Endpoint:</label>
+              <input type="url" id="settingShortenerEndpoint" placeholder="https://your-shortener.com/api/shorten">
+            </div>
+          </div>
+
+          <!-- Data -->
+          <div class="settings-section">
+            <h3>Data Management</h3>
+            <div class="setting-item">
+              <button class="btn btn-secondary" id="exportSettingsBtn">Export Settings</button>
+              <button class="btn btn-secondary" id="importSettingsBtn">Import Settings</button>
+              <input type="file" id="importSettingsFile" accept=".json" hidden>
+            </div>
+            <div class="setting-item">
+              <button class="btn btn-danger" id="resetSettingsBtn">Reset to Defaults</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="saveSettingsBtn">Save Settings</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="modalContent">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
